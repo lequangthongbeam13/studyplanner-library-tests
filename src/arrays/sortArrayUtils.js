@@ -22,7 +22,8 @@ export function sortDescending(arr) {
  * @returns {string[]} Sorted strings.
  */
 export function sortStrings(arr) {
-  return [...arr].sort();
+  // Fix #6: compare alphabetically without caring about upper or lower case
+  return [...arr].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
 }
 
 /**
