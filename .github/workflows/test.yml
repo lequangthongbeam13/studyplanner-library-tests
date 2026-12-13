@@ -14,7 +14,7 @@ jobs:
       # Get the code from this repository
       - uses: actions/checkout@v4
 
-      # Install Node.js (same major version as used locally)
+      # Install Node.js 24 (the version the task instructions were tested with)
       - uses: actions/setup-node@v4
         with:
           node-version: 24
