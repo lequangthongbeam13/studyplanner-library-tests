@@ -8,7 +8,10 @@ export function groupBy(arr, key) {
   const result = {};
 
   for (const item of arr) {
-    result[item[key]] = item;
+    // Fix #5: collect all items with the same key into an array instead of overwriting
+    const group = item[key];
+    if (!result[group]) result[group] = [];
+    result[group].push(item);
   }
 
   return result;
