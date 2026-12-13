@@ -1,0 +1,17 @@
+{
+  "name": "studyplanner-library-tests",
+  "version": "1.0.0",
+  "description": "Unit tests for 10 functions of the AT00CK37-3004 utility library, chosen for an imagined StudyPlanner app (LAB Software Testing, Exercise VIII).",
+  "type": "module",
+  "scripts": {
+    "test": "mocha",
+    "coverage": "c8 --reporter=text --reporter=lcov mocha"
+  },
+  "author": "Quang Thong Le",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "c8": "^10.1.3",
+    "chai": "^5.2.0",
+    "mocha": "^11.1.0"
+  }
+}
