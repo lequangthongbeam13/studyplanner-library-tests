@@ -5,7 +5,8 @@
  * @returns {boolean}
  */
 export function isBefore(date1, date2) {
-  return date1.getTime() > date2.getTime();
+  // Fix #3: "before" means a smaller time value
+  return date1.getTime() < date2.getTime();
 }
 
 /**
@@ -25,7 +26,12 @@ export function isAfter(date1, date2) {
  * @returns {boolean}
  */
 export function isSameDay(date1, date2) {
-  return date1.getDay() === date2.getDay();
+  // Fix #4: compare year, month and day of month (getDay() is only the weekday)
+  return (
+    date1.getFullYear() === date2.getFullYear() &&
+    date1.getMonth() === date2.getMonth() &&
+    date1.getDate() === date2.getDate()
+  );
 }
 
 /**
@@ -36,6 +42,8 @@ export function isSameDay(date1, date2) {
  */
 export function differenceInDays(date1, date2) {
   const diff = date1.getTime() - date2.getTime();
-  return diff / 1000 * 60 * 60 * 24;
+  // Fix #2: divide by the number of milliseconds in one day
+  // (Math.round handles days that are 23 or 25 hours long because of daylight saving time)
+  return Math.round(diff / (1000 * 60 * 60 * 24));
 }
 
